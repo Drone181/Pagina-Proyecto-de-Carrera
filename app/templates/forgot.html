@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Recuperar contraseña</title>
+</head>
+<body>
+  <h2>Recuperar contraseña</h2>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul style="color:red;">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    <label>Introduce tu correo:</label>
+    <input type="email" name="email" required><br>
+    <button type="submit">Enviar enlace</button>
+  </form>
+  <p><a href="{{ url_for('login') }}">Volver al login</a></p>
+</body>
+</html>
